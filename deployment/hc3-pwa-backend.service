@@ -1,0 +1,16 @@
+[Unit]
+Description=HC3 PWA Backend Service
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/hc3-pwa/backend
+Environment="NODE_ENV=production"
+EnvironmentFile=/home/pi/hc3-pwa/backend/.env
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

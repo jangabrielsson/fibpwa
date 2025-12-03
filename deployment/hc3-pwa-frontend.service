@@ -1,0 +1,15 @@
+[Unit]
+Description=HC3 PWA Frontend Service
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/hc3-pwa
+Environment="NODE_ENV=production"
+ExecStart=/usr/bin/npx vite preview --host 0.0.0.0 --port 3000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

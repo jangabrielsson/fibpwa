@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  hc3-pwa:
+    build: .
+    container_name: hc3-pwa
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    environment:
+      - HC3_HOST=${HC3_HOST:-192.168.1.100}
+      - HC3_USERNAME=${HC3_USERNAME:-admin}
+      - HC3_PASSWORD=${HC3_PASSWORD}
+      - PORT=3001
+    restart: unless-stopped
+    networks:
+      - hc3-network
+
+networks:
+  hc3-network:
+    driver: bridge
